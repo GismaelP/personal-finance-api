@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 
 const primaryButton =
-  "px-4 py-2.5 rounded-lg bg-indigo-700 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:opacity-50";
+  "cursor-pointer rounded-full bg-violet-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-default disabled:opacity-50";
 
 export function Button({ className, ...props }: ComponentPropsWithoutRef<"button">) {
   return (

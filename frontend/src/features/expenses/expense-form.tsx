@@ -1,5 +1,5 @@
 import Form from "next/form";
-import { useState } from "react";
+import { type Ref, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -7,7 +7,7 @@ import { localDate } from "./expense-utils";
 import type { ExpenseInput } from "./types";
 
 const field =
-  "w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+  "w-full min-w-0 rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-sm outline-none placeholder:text-muted-plum focus-visible:ring-2 focus-visible:ring-violet-600";
 const categories = ["Food", "Transport", "Housing", "Shopping", "Health", "Other"];
 
 function initialDraft(): ExpenseInput {
@@ -15,12 +15,20 @@ function initialDraft(): ExpenseInput {
 }
 
 type ExpenseFormProps = {
+  wide: boolean;
+  descriptionRef: Ref<HTMLInputElement>;
   unavailable: boolean;
   saving: boolean;
   onAddExpense: (input: ExpenseInput) => Promise<void>;
 };
 
-export function ExpenseForm({ unavailable, saving, onAddExpense }: ExpenseFormProps) {
+export function ExpenseForm({
+  wide,
+  descriptionRef,
+  unavailable,
+  saving,
+  onAddExpense,
+}: ExpenseFormProps) {
   const [draft, setDraft] = useState(initialDraft);
   const [feedback, setFeedback] = useState<{ message: string; error: boolean }>();
 
@@ -54,13 +62,17 @@ export function ExpenseForm({ unavailable, saving, onAddExpense }: ExpenseFormPr
   }
 
   return (
-    <section className="p-5 rounded-2xl border border-slate-200 bg-white">
-      <h2 className="mb-5 text-lg font-bold">Add expense</h2>
-      <Form className="grid gap-4" action={submitExpense}>
+    <section className={`finance-panel px-5 py-5 sm:px-6 ${wide ? "xl:col-span-2" : ""}`}>
+      <h2 className="mb-5 text-xl font-semibold tracking-tight">Add expense</h2>
+      <Form
+        className={`grid gap-4 ${wide ? "sm:grid-cols-2 xl:grid-cols-4" : ""}`}
+        action={submitExpense}
+      >
         <label className="grid gap-1.5 text-sm font-medium">
           Description
           <input
             name="description"
+            ref={descriptionRef}
             value={draft.description}
             onChange={(event) => update("description", event.target.value)}
             className={field}
@@ -108,17 +120,19 @@ export function ExpenseForm({ unavailable, saving, onAddExpense }: ExpenseFormPr
             required
           />
         </label>
-        <Button type="submit" disabled={saving || unavailable}>
-          {saving ? "Saving…" : "Add expense"}
-        </Button>
-        {!saving && feedback && (
-          <p
-            role={feedback.error ? "alert" : "status"}
-            className={feedback.error ? "text-sm text-rose-700" : "text-sm text-emerald-700"}
-          >
-            {feedback.message}
-          </p>
-        )}
+        <div className={`flex flex-wrap items-center gap-3 ${wide ? "col-span-full" : ""}`}>
+          <Button type="submit" disabled={saving || unavailable}>
+            {saving ? "Saving…" : "Add expense"}
+          </Button>
+          {!saving && feedback && (
+            <p
+              role={feedback.error ? "alert" : "status"}
+              className={feedback.error ? "text-sm text-rose-700" : "text-sm text-emerald-700"}
+            >
+              {feedback.message}
+            </p>
+          )}
+        </div>
       </Form>
     </section>
   );
