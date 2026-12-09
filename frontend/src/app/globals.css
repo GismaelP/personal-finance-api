@@ -11,25 +11,8 @@
   --error: #f04438;
 }
 
-@theme {
-  --color-plum: #24183d;
-  --color-muted-plum: #675977;
-}
-
 body {
-  background: #eee8f8;
-  color: var(--color-plum);
-  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
-}
-
-.finance-canvas {
-  background:
-    radial-gradient(ellipse at 15% 12%, #e5d7fc 0%, transparent 48%),
-    radial-gradient(ellipse at 92% 15%, #f5e4f8 0%, transparent 40%), #f7f3fc;
-}
-
-@layer components {
-  .finance-panel {
-    @apply min-w-0 rounded-[1.65rem] border border-white/90 bg-white/80 shadow-[0_10px_32px_rgba(55,30,92,0.06)];
-  }
+  background: #f7f8fa;
+  color: #162436;
+  font-family: Arial, Helvetica, sans-serif;
 }
