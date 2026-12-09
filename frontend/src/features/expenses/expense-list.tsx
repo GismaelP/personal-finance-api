@@ -21,20 +21,20 @@ export function ExpenseList({
   onViewAll,
 }: ExpenseListProps) {
   return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white">
-      <div className="flex items-center justify-between gap-4 px-5 py-5">
-        <h2 className="text-lg font-bold">{title}</h2>
+    <section className="finance-panel">
+      <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-6">
+        <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         {onViewAll && (
           <button
-            className="text-sm font-semibold text-indigo-700 hover:underline"
+            className="cursor-pointer rounded-full bg-violet-100 px-3 py-2 text-sm font-semibold whitespace-nowrap text-violet-800 hover:bg-violet-200 focus-visible:outline-2 focus-visible:outline-violet-700"
             onClick={onViewAll}
           >
-            View all
+            View all <span aria-hidden="true">↗</span>
           </button>
         )}
       </div>
       {loading ? (
-        <p className="px-5 pb-5 text-sm text-slate-600" role="status">
+        <p className="px-5 pb-5 text-sm text-muted-plum" role="status">
           Loading expenses…
         </p>
       ) : loadError ? (
@@ -45,7 +45,7 @@ export function ExpenseList({
           <Button onClick={onRetry}>Retry</Button>
         </div>
       ) : expenses.length === 0 ? (
-        <p className="border-t border-slate-100 px-5 py-8 text-sm text-slate-600">
+        <p className="mx-5 mb-5 grid min-h-44 place-items-center rounded-2xl border border-dashed border-violet-200 bg-violet-50/80 px-5 py-7 text-center text-sm text-muted-plum sm:mx-6">
           Your expenses will appear here once you add an entry.
         </p>
       ) : (
