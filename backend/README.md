@@ -21,7 +21,8 @@ app/
 │   └── routes/            # health.py, transactions.py
 ├── core/config.py         # Pydantic settings (APP_* env vars)
 ├── schemas/               # Pydantic models
-├── services/              # Example in-memory transaction store
+├── models/                # SQLModel database tables
+├── services/              # Transaction database operations
 └── main.py                # FastAPI app, CORS, router registration
 ```
 
@@ -31,11 +32,28 @@ app/
 | ------ | ------------------------ | ------------------------------ |
 | GET    | `/`                      | Service metadata               |
 | GET    | `/api/v1/health`         | Health and environment details |
-| GET    | `/api/v1/transactions`   | List example transactions      |
-| POST   | `/api/v1/transactions`   | Create an example transaction  |
+| GET    | `/api/v1/transactions`   | List saved transactions      |
+| POST   | `/api/v1/transactions`   | Create a transaction  |
 
-The transaction resource is intentionally backed by an in-memory store so the starter runs
-without external services. Replace `app/services/transactions.py` with a real repository.
+## Database migrations
+
+FastAPI applies pending Alembic revisions at startup. The default SQLite file is
+`backend/transactions.db` when running from this directory. Set `APP_DATABASE_URL`
+to use a different file. The initial revision adopts the existing prototype
+`transactions` table if present, preserving its rows.
+
+Run these commands from `backend/`:
+
+```bash
+uv run alembic current
+uv run alembic upgrade head
+uv run alembic revision --autogenerate -m "describe schema change"
+uv run alembic check
+```
+
+Apply existing revisions before generating a new one. Review generated upgrade and
+downgrade operations and commit the revision under `migrations/versions/`. Alembic
+uses batch operations for SQLite schema changes.
 
 ## Commands
 
@@ -55,6 +73,7 @@ Settings are read from environment variables with the `APP_` prefix, or from `.e
 | `APP_ENVIRONMENT`   | `development`               | Environment label             |
 | `APP_CORS_ORIGINS`  | `["http://localhost:3000"]` | JSON array of allowed origins |
 | `APP_API_V1_PREFIX` | `/api/v1`                   | Versioned route prefix        |
+| `APP_DATABASE_URL`  | `sqlite:///./transactions.db` | SQLAlchemy database URL     |
 
 ## Docker
 

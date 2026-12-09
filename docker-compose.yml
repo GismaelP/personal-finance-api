@@ -8,7 +8,10 @@ services:
       - "8000:8000"
     environment:
       APP_ENVIRONMENT: development
+      APP_DATABASE_URL: sqlite:////data/transactions.db
       APP_CORS_ORIGINS: '["http://localhost:3000"]'
+    volumes:
+      - transactions-data:/data
     healthcheck:
       test:
         - CMD
@@ -29,3 +32,6 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+volumes:
+  transactions-data:

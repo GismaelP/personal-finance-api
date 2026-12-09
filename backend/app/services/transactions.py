@@ -1,26 +1,16 @@
-from app.schemas.transaction import Transaction, TransactionCreate
+from sqlmodel import Session, select
+
+from app.models.transaction import TransactionRecord
+from app.schemas.transaction import TransactionCreate
 
 
-class TransactionStore:
-    """In-memory example store. Swap for a database-backed repository later."""
-
-    def __init__(self) -> None:
-        self._transactions: dict[int, Transaction] = {}
-        self._next_id = 1
-
-    def list(self) -> list[Transaction]:
-        return list(self._transactions.values())
-
-    def create(self, payload: TransactionCreate) -> Transaction:
-        transaction = Transaction(id=self._next_id, **payload.model_dump())
-        self._transactions[transaction.id] = transaction
-        self._next_id += 1
-        return transaction
+def list_transactions(session: Session) -> list[TransactionRecord]:
+    return list(session.exec(select(TransactionRecord).order_by(TransactionRecord.id)))
 
 
-_store = TransactionStore()
-
-
-def get_store() -> TransactionStore:
-    """FastAPI dependency so tests can swap in an isolated store."""
-    return _store
+def create_transaction(session: Session, payload: TransactionCreate) -> TransactionRecord:
+    transaction = TransactionRecord(**payload.model_dump())
+    session.add(transaction)
+    session.commit()
+    session.refresh(transaction)
+    return transaction

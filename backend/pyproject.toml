@@ -5,8 +5,10 @@ description = "FastAPI backend for the personal finance app"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.14,<2",
     "fastapi>=0.162.0",
     "pydantic-settings>=2.16.2",
+    "sqlmodel>=0.0.50",
     "uvicorn[standard]>=0.54.0",
 ]
 

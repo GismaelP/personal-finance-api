@@ -10,8 +10,8 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. The home page calls the FastAPI health endpoint through
-`src/lib/api.ts` and displays the connection status.
+Open <http://localhost:3000>, select **Sign in to demo**, and add an entry from the
+dashboard or the Expenses view.
 
 ## Scripts
 
@@ -32,8 +32,9 @@ Open <http://localhost:3000>. The home page calls the FastAPI health endpoint th
 ```text
 src/
 ├── app/                   # App Router pages, layout, and global styles
-├── components/            # HealthCheck component and its tests
-├── lib/api.ts             # API base URL and health fetch helper
+├── components/            # Shared layout and UI components
+├── features/              # Auth, dashboard, expenses, and workspace composition
+├── lib/api.ts             # API base URL and expense and health requests
 └── test/setup.ts          # Testing Library / jest-dom setup
 ```
 
@@ -52,3 +53,24 @@ src/
 docker build -t personal-finance-frontend .
 docker run --rm -p 3000:3000 personal-finance-frontend
 ```
+
+## Tailwind class order
+
+Write base utilities in this order.
+
+1. **Position and layout** · `relative`, `flex`, `grid`, alignment and gaps.
+2. **Dimensions** · `w-full`, `max-w-7xl`, `min-h-screen`.
+3. **Spacing** · margin, then padding. Use `mx-auto`, `px-5`, `py-4`.
+4. **Surface** · rounding, borders, backgrounds, and shadows.
+5. **Typography** · alignment, font size, weight, tracking, and text color.
+6. **Variants** · interaction states such as `hover:` and `focus-visible:`, then
+   responsive overrides in breakpoint order.
+
+```tsx
+<button className="flex items-center gap-2 w-full mt-4 px-4 py-2 rounded-lg bg-indigo-700 text-sm font-semibold text-white hover:bg-indigo-800 sm:w-auto">
+  Add expense
+</button>
+```
+
+When a component uses the same classes in several places, keep them in a local
+constant such as `field` in `src/features/expenses/expense-form.tsx`.

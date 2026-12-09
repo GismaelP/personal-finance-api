@@ -1,6 +1,6 @@
 # Personal Finance
 
-A starter full-stack workspace for a personal finance application:
+A personal finance prototype for recording expenses and reviewing monthly spending.
 
 - **`backend/`** — Python 3.12+ API built with FastAPI and managed by [uv](https://docs.astral.sh/uv/)
 - **`frontend/`** — Next.js 16 (React 19 + TypeScript) app using the App Router
@@ -12,11 +12,13 @@ A starter full-stack workspace for a personal finance application:
 .
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/        # Health and example transaction routes
+│   │   ├── api/routes/        # Health and transaction routes
 │   │   ├── core/              # Settings and configuration
+│   │   ├── models/            # SQLModel database tables
 │   │   ├── schemas/           # Pydantic request/response models
-│   │   ├── services/          # In-memory example store
+│   │   ├── services/          # Transaction database operations
 │   │   └── main.py            # FastAPI application
+│   ├── migrations/            # Alembic schema revisions
 │   ├── tests/                 # pytest suite
 │   ├── Dockerfile
 │   └── pyproject.toml
@@ -53,7 +55,7 @@ The API is served at <http://localhost:8000>:
 
 - Interactive docs: <http://localhost:8000/docs>
 - Health check: <http://localhost:8000/api/v1/health>
-- Example resource: <http://localhost:8000/api/v1/transactions>
+- List or create transactions: <http://localhost:8000/api/v1/transactions>
 
 ### 2. Frontend
 
@@ -66,8 +68,15 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. The home page calls the backend health endpoint and reports
-whether the API is reachable.
+Open <http://localhost:3000> and select **Sign in to demo**. The dashboard shows this
+month’s spending and recent entries. Open **Expenses** to see every entry and add a
+description, amount, category, and date.
+
+The demo sign-in lasts for the browser tab session. The API is unauthenticated and all
+demo sessions share the SQLite database. The prototype uses USD.
+
+See [Tailwind class order](frontend/README.md#tailwind-class-order) and
+[database migrations](backend/README.md#database-migrations).
 
 ## Common commands
 
@@ -97,6 +106,9 @@ somewhere other than `http://localhost:8000`.
 
 ## Configuration
 
+Transactions are stored in a local SQLite file created at backend startup. Docker Compose
+keeps the file in the `transactions-data` named volume.
+
 Backend settings use the `APP_` prefix and can be set via environment variables or `backend/.env`:
 
 | Variable            | Default                   | Description                          |
@@ -104,16 +116,10 @@ Backend settings use the `APP_` prefix and can be set via environment variables 
 | `APP_ENVIRONMENT`   | `development`             | Environment name reported by the API |
 | `APP_CORS_ORIGINS`  | `["http://localhost:3000"]` | JSON array of allowed origins        |
 | `APP_API_V1_PREFIX` | `/api/v1`                 | Prefix for versioned routes          |
+| `APP_DATABASE_URL`  | `sqlite:///./transactions.db` | SQLAlchemy database URL           |
 
 Frontend settings live in `frontend/.env.local`:
 
 | Variable              | Default                 | Description                    |
 | --------------------- | ----------------------- | ------------------------------ |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Base URL of the FastAPI server |
-
-## Next steps
-
-- Replace the in-memory transaction store in `backend/app/services/transactions.py` with a
-  database-backed repository.
-- Add authentication, migrations, and domain-specific routes.
-- Expand the frontend with data fetching and forms once the API shape settles.

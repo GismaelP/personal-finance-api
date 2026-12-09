@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Personal Finance",
-  description: "A FastAPI + Next.js starter for a personal finance app.",
+  description: "Track expenses and review your spending.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
