@@ -1,12 +1,14 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 import { FinanceBrand } from "@/components/layout/finance-brand";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export function DemoSignIn({ onSignIn }: { onSignIn: () => void }) {
   return (
     <main className="finance-canvas grid min-h-dvh place-items-center px-4 py-7 sm:p-9">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white bg-white/85 p-2 shadow-[0_24px_90px_rgba(55,30,92,0.14)] md:grid-cols-[1fr_1fr]">
+      <Card className="grid w-full max-w-5xl gap-0 overflow-hidden rounded-[2rem] border border-white bg-white/85 p-2 shadow-[0_24px_90px_rgba(55,30,92,0.14)] md:grid-cols-[1fr_1fr]">
         <section className="flex min-h-105 flex-col px-6 py-7 sm:px-12 sm:py-10 md:min-h-136">
           <FinanceBrand />
           <div className="my-auto max-w-sm py-10">
@@ -19,7 +21,7 @@ export function DemoSignIn({ onSignIn }: { onSignIn: () => void }) {
               type="button"
               onClick={onSignIn}
             >
-              Sign in to demo <span aria-hidden="true">↗</span>
+              Sign in to demo <ArrowUpRight aria-hidden="true" size={18} />
             </Button>
           </div>
         </section>
@@ -32,7 +34,7 @@ export function DemoSignIn({ onSignIn }: { onSignIn: () => void }) {
             className="object-cover object-center"
           />
         </div>
-      </div>
+      </Card>
     </main>
   );
 }

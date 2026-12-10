@@ -1,3 +1,6 @@
+import { Card } from "@/components/ui/card";
+import { ArrowUpRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 import { ExpenseTable } from "./expense-table";
@@ -21,16 +24,13 @@ export function ExpenseList({
   onViewAll,
 }: ExpenseListProps) {
   return (
-    <section className="finance-panel">
+    <Card className="gap-0 py-0">
       <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-6">
         <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         {onViewAll && (
-          <button
-            className="cursor-pointer rounded-full bg-violet-100 px-3 py-2 text-sm font-semibold whitespace-nowrap text-violet-800 hover:bg-violet-200 focus-visible:outline-2 focus-visible:outline-violet-700"
-            onClick={onViewAll}
-          >
-            View all <span aria-hidden="true">↗</span>
-          </button>
+          <Button variant="secondary" size="sm" type="button" onClick={onViewAll}>
+            View all <ArrowUpRight aria-hidden="true" size={14} />
+          </Button>
         )}
       </div>
       {loading ? (
@@ -51,6 +51,6 @@ export function ExpenseList({
       ) : (
         <ExpenseTable expenses={expenses} />
       )}
-    </section>
+    </Card>
   );
 }

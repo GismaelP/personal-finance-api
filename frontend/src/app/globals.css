@@ -1,17 +1,46 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
   --background: #f6f7f9;
   --surface: #ffffff;
-  --foreground: #101828;
+  --foreground: #24183d;
+  --card: #fff;
+  --card-foreground: #24183d;
+  --primary: #6d28d9;
+  --primary-foreground: #fff;
+  --secondary: #ede9fe;
+  --secondary-foreground: #5b21b6;
+  --input: #ddd6fe;
+  --ring: #7c3aed;
   --muted: #667085;
   --border: #e4e7ec;
-  --accent: #0f766e;
+  --accent: #f3e8ff;
+  --accent-foreground: #4c1d95;
+  --muted-foreground: #675977;
+  --destructive: #be123c;
   --ok: #12b76a;
   --error: #f04438;
 }
 
-@theme {
+@theme inline {
+  --color-background: var(--background);
+  --color-border: var(--border);
+  --color-muted: #f5f0fb;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --color-plum: #24183d;
   --color-muted-plum: #675977;
 }
@@ -26,10 +55,4 @@ body {
   background:
     radial-gradient(ellipse at 15% 12%, #e5d7fc 0%, transparent 48%),
     radial-gradient(ellipse at 92% 15%, #f5e4f8 0%, transparent 40%), #f7f3fc;
-}
-
-@layer components {
-  .finance-panel {
-    @apply min-w-0 rounded-[1.65rem] border border-white/90 bg-white/80 shadow-[0_10px_32px_rgba(55,30,92,0.06)];
-  }
 }

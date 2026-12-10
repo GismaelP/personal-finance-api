@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { formatUsd } from "@/utils/format-usd";
 
 type DashboardSummaryProps = {
@@ -15,12 +16,12 @@ export function DashboardSummary({ unavailable, monthlyTotal, count }: Dashboard
           {unavailable ? "—" : formatUsd(monthlyTotal / 100)}
         </p>
       </section>
-      <section className="finance-panel px-4 py-4 sm:px-5">
+      <Card className="gap-0 px-4 py-4 sm:px-5">
         <h2 className="text-sm font-medium text-muted-plum">Expenses recorded</h2>
         <p className="mt-1 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
           {unavailable ? "—" : count}
         </p>
-      </section>
+      </Card>
     </div>
   );
 }
