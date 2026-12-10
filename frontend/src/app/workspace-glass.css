@@ -1,0 +1,120 @@
+/* Static refractions shared by the signed-in views. */
+.workspace-glass {
+  --color-muted-plum: #544568;
+
+  background:
+    radial-gradient(ellipse at 12% 2%, #f5edff 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 25%, #c4e7fc 0%, transparent 52%),
+    linear-gradient(148deg, #eee7ff 12%, #dee6fa 52%, #e8dbf9 100%);
+  isolation: isolate;
+}
+
+.workspace-glass::before,
+.workspace-glass::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.workspace-glass::before {
+  inset: -15rem -33% auto 22%;
+  height: clamp(29rem, 55vw, 49rem);
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 46% 32% 41% 44%;
+  background:
+    linear-gradient(
+      157deg,
+      #fff9 8%,
+      #bddff153 29%,
+      transparent 42%,
+      #fff9 52%,
+      #abbcf15c 64%,
+      transparent 80%
+    ),
+    linear-gradient(176deg, #dbd1ff47 15%, #a9cff18a 49%, #d6c1fb66 84%);
+  box-shadow:
+    inset 0 2px 2px #fff9,
+    inset 0 -16px 28px #e7ddffb3,
+    0 22px 60px #886cca26;
+  transform: rotate(-20deg);
+}
+
+.workspace-glass::after {
+  inset: auto 33% -14rem -18%;
+  height: 30rem;
+  border: 1px solid #fff9;
+  border-radius: 45%;
+  background: linear-gradient(172deg, #ffffff96 0%, #bcc3f653 21%, #d3adf336 40%, #fff6 66%);
+  box-shadow:
+    inset 0 1px 3px #fffd,
+    0 -15px 48px #afb1e54d;
+  transform: rotate(-16deg);
+}
+
+.workspace-glass [data-slot="card"] {
+  --glass-fill: linear-gradient(145deg, #ffffffe0 0%, #f8f5fddd 51%, #eef4fcd9 100%);
+  --glass-shine: linear-gradient(105deg, transparent 22%, #fff9 49%, transparent 78%);
+  position: relative;
+  border-color: #ffffffe8 #fff8 #9792c644 #fffd;
+  background:
+    var(--glass-shine) 110% 0 / 240% 100% no-repeat,
+    var(--glass-fill);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #fff8,
+    0 16px 36px -18px #38276955,
+    0 3px 9px #5a428c12;
+}
+
+.workspace-glass [data-glass="accent"] {
+  --glass-fill: linear-gradient(133deg, #653d9d 0%, #4b2e7e 60%, #393873 100%);
+  --glass-shine: linear-gradient(112deg, transparent 20%, #fff2 48%, transparent 76%);
+  border-color: #c7b3f1 #997fc7 #453467 #bfa9e9;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #fff7,
+    0 16px 36px -18px #382769a6,
+    0 3px 9px #5a428c26;
+}
+
+.workspace-glass [data-glass="control"] {
+  border: 1px solid #fffc;
+  background: linear-gradient(154deg, #fffe, #f5f0fcaa);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 5px 15px #51377917;
+}
+
+.workspace-glass [data-glass="control"]:is(:hover, [aria-current="page"]) {
+  background: linear-gradient(154deg, #fff, #ece1fd);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .workspace-glass [data-slot="card"]:hover {
+    background-position:
+      81% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-glass [data-slot="card"] {
+    transition: background-position 480ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-glass [data-slot],
+  [data-slot="dialog-content"],
+  [data-slot="dialog-overlay"] {
+    animation: none;
+    transition: none;
+  }
+
+  .workspace-glass [data-slot="card"]:hover {
+    background-position:
+      110% 0,
+      0 0;
+  }
+}

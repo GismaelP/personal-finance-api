@@ -1,3 +1,6 @@
+import { Card } from "@/components/ui/card";
+import { ArrowUpRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 import { ExpenseTable } from "./expense-table";
@@ -21,20 +24,17 @@ export function ExpenseList({
   onViewAll,
 }: ExpenseListProps) {
   return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white">
-      <div className="flex items-center justify-between gap-4 px-5 py-5">
-        <h2 className="text-lg font-bold">{title}</h2>
+    <Card className="gap-0 py-0">
+      <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-6">
+        <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         {onViewAll && (
-          <button
-            className="text-sm font-semibold text-indigo-700 hover:underline"
-            onClick={onViewAll}
-          >
-            View all
-          </button>
+          <Button variant="secondary" size="sm" type="button" onClick={onViewAll}>
+            View all <ArrowUpRight aria-hidden="true" size={14} />
+          </Button>
         )}
       </div>
       {loading ? (
-        <p className="px-5 pb-5 text-sm text-slate-600" role="status">
+        <p className="px-5 pb-5 text-sm text-muted-plum" role="status">
           Loading expenses…
         </p>
       ) : loadError ? (
@@ -45,12 +45,12 @@ export function ExpenseList({
           <Button onClick={onRetry}>Retry</Button>
         </div>
       ) : expenses.length === 0 ? (
-        <p className="border-t border-slate-100 px-5 py-8 text-sm text-slate-600">
+        <p className="mx-5 mb-5 grid min-h-44 grow place-items-center rounded-2xl border border-dashed border-violet-300 bg-white/40 px-5 py-7 text-center text-sm text-muted-plum sm:mx-6">
           Your expenses will appear here once you add an entry.
         </p>
       ) : (
         <ExpenseTable expenses={expenses} />
       )}
-    </section>
+    </Card>
   );
 }

@@ -72,5 +72,11 @@ Write base utilities in this order.
 </button>
 ```
 
-When a component uses the same classes in several places, keep them in a local
-constant such as `field` in `src/features/expenses/expense-form.tsx`.
+Use the shared shadcn primitives for repeated controls and keep feature-specific
+layout classes beside the feature.
+
+## UI components
+
+The shadcn CLI copies editable components into `src/components/ui/`. Add components
+from this directory with `npx shadcn add <component>`. The purple theme lives in
+`src/app/globals.css`. Import individual icons from `lucide-react`.

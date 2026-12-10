@@ -1,3 +1,12 @@
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { formatUsd } from "@/utils/format-usd";
 
 import type { Expense } from "./types";
@@ -9,41 +18,49 @@ const dateLabel = new Intl.DateTimeFormat("en-US", {
 
 export function ExpenseTable({ expenses }: { expenses: Expense[] }) {
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Expense table">
-      <table className="w-full text-left text-sm">
-        <thead className="border-y border-slate-100 bg-slate-50 text-xs text-slate-600">
-          <tr>
-            <th scope="col" className="px-5 py-3">
-              Description
+    <Table
+      className="min-w-[29rem] text-left text-sm"
+      containerProps={{
+        className: "rounded-b-[1.65rem] focus-visible:outline-2 focus-visible:outline-violet-700",
+        tabIndex: 0,
+        role: "region",
+        "aria-label": "Expense table",
+      }}
+    >
+      <TableHeader className="border-y border-violet-100 bg-violet-50/85 text-xs text-muted-plum">
+        <TableRow className="border-violet-100">
+          <TableHead scope="col" className="text-muted-plum px-5 py-3">
+            Description
+          </TableHead>
+          <TableHead scope="col" className="text-muted-plum px-5 py-3">
+            Category
+          </TableHead>
+          <TableHead scope="col" className="text-muted-plum px-5 py-3">
+            Date
+          </TableHead>
+          <TableHead scope="col" className="text-muted-plum px-5 py-3 text-right">
+            Amount
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody className="divide-y divide-dashed divide-violet-200">
+        {expenses.map((item) => (
+          <TableRow key={item.id} className="border-violet-200">
+            <th scope="row" className="max-w-64 px-5 py-4 font-semibold wrap-break-word">
+              {item.description}
             </th>
-            <th scope="col" className="px-5 py-3">
-              Category
-            </th>
-            <th scope="col" className="px-5 py-3">
-              Date
-            </th>
-            <th scope="col" className="px-5 py-3 text-right">
-              Amount
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {expenses.map((item) => (
-            <tr key={item.id}>
-              <th scope="row" className="max-w-64 px-5 py-4 font-semibold wrap-break-word">
-                {item.description}
-              </th>
-              <td className="px-5 py-4 text-slate-600">{item.category || "Uncategorized"}</td>
-              <td className="px-5 py-4 whitespace-nowrap text-slate-600">
-                {dateLabel.format(new Date(item.occurred_on))}
-              </td>
-              <td className="px-5 py-4 text-right font-semibold tabular-nums">
-                {formatUsd(Number(item.amount))}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+            <TableCell className="px-5 py-4 text-muted-plum">
+              <Badge variant="secondary">{item.category || "Uncategorized"}</Badge>
+            </TableCell>
+            <TableCell className="px-5 py-4 whitespace-nowrap text-muted-plum">
+              {dateLabel.format(new Date(item.occurred_on))}
+            </TableCell>
+            <TableCell className="px-5 py-4 text-right font-semibold tabular-nums">
+              {formatUsd(Number(item.amount))}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }

@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { formatUsd } from "@/utils/format-usd";
 
 type DashboardSummaryProps = {
@@ -8,17 +9,19 @@ type DashboardSummaryProps = {
 
 export function DashboardSummary({ unavailable, monthlyTotal, count }: DashboardSummaryProps) {
   return (
-    <div className="mb-7 grid gap-4 sm:grid-cols-2">
-      <section className="p-6 rounded-2xl bg-indigo-700 text-white">
-        <h2 className="text-sm font-medium text-indigo-100">Spent this month</h2>
-        <p className="mt-2 text-3xl font-bold tabular-nums">
+    <div className="grid grid-cols-2 gap-3">
+      <Card data-glass="accent" className="gap-0 px-4 py-4 sm:px-5">
+        <h2 className="text-sm font-medium text-violet-100">Spent this month</h2>
+        <p className="mt-1 break-words text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
           {unavailable ? "—" : formatUsd(monthlyTotal / 100)}
         </p>
-      </section>
-      <section className="p-6 rounded-2xl border border-slate-200 bg-white">
-        <h2 className="text-sm font-medium text-slate-600">Expenses recorded</h2>
-        <p className="mt-2 text-3xl font-bold tabular-nums">{unavailable ? "—" : count}</p>
-      </section>
+      </Card>
+      <Card className="gap-0 px-4 py-4 sm:px-5">
+        <h2 className="text-sm font-medium text-muted-plum">Expenses recorded</h2>
+        <p className="mt-1 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+          {unavailable ? "—" : count}
+        </p>
+      </Card>
     </div>
   );
 }
