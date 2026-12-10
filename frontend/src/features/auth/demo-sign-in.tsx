@@ -30,6 +30,7 @@ export function DemoSignIn({ onSignIn }: { onSignIn: () => void }) {
             src="/violet-ridgeline.webp"
             alt=""
             fill
+            loading="eager"
             sizes="(min-width: 1100px) 504px, (min-width: 768px) 48vw, 95vw"
             className="object-cover object-center"
           />
