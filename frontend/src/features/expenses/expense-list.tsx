@@ -45,7 +45,7 @@ export function ExpenseList({
           <Button onClick={onRetry}>Retry</Button>
         </div>
       ) : expenses.length === 0 ? (
-        <p className="mx-5 mb-5 grid min-h-44 place-items-center rounded-2xl border border-dashed border-violet-200 bg-violet-50/80 px-5 py-7 text-center text-sm text-muted-plum sm:mx-6">
+        <p className="mx-5 mb-5 grid min-h-44 grow place-items-center rounded-2xl border border-dashed border-violet-300 bg-white/40 px-5 py-7 text-center text-sm text-muted-plum sm:mx-6">
           Your expenses will appear here once you add an entry.
         </p>
       ) : (

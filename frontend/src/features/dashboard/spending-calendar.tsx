@@ -101,14 +101,14 @@ export function SpendingCalendar({ expenses, today, unavailable }: SpendingCalen
               {weekdays.map((weekday, index) => {
                 const day = week * 7 + index - offset + 1;
                 if (day < 1 || day > days) {
-                  return <td key={weekday} className="h-12 rounded-lg bg-violet-50/40" />;
+                  return <td key={weekday} className="h-12 rounded-lg bg-violet-100/40" />;
                 }
                 const date = `${month}-${String(day).padStart(2, "0")}`;
                 const cents = unavailable ? 0 : (totals.get(date) ?? 0);
                 return (
                   <td
                     key={weekday}
-                    className={`h-12 rounded-lg align-top ${cents ? "bg-violet-200 text-violet-950" : "bg-violet-50/80 text-muted-plum"} ${date === today ? "ring-1 ring-inset ring-violet-600" : ""}`}
+                    className={`h-12 rounded-lg align-top ${cents ? "bg-linear-to-br from-violet-200 to-sky-100 text-violet-950" : "border border-white/80 bg-white/55 text-muted-plum"} ${date === today ? "ring-1 ring-inset ring-violet-600" : ""}`}
                   >
                     <time
                       dateTime={date}

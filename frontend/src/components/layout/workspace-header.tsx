@@ -21,7 +21,14 @@ export function WorkspaceHeader({ saving, onSignOut }: WorkspaceHeaderProps) {
   return (
     <header className="flex items-center justify-between gap-4 px-4 py-5 sm:px-7 lg:px-9 lg:py-7">
       <FinanceBrand />
-      <Button type="button" variant="outline" size="sm" disabled={saving} onClick={onSignOut}>
+      <Button
+        data-glass="control"
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={saving}
+        onClick={onSignOut}
+      >
         Sign out <ArrowUpRight size={15} aria-hidden="true" className="text-violet-700" />
       </Button>
     </header>
@@ -39,10 +46,11 @@ export function WorkspaceNavigation({ view, onViewChange }: WorkspaceNavigationP
   return (
     <nav
       aria-label="Workspace"
-      className={`flex flex-wrap items-start gap-2 lg:flex-col ${expanded ? "lg:w-36" : ""}`}
+      className={`flex flex-wrap items-start gap-2 lg:flex-col lg:pt-2 ${expanded ? "lg:w-36" : ""}`}
     >
       {views.map(({ label, icon: Icon }) => (
         <button
+          data-glass="control"
           key={label}
           type="button"
           aria-current={view === label ? "page" : undefined}
@@ -52,7 +60,7 @@ export function WorkspaceNavigation({ view, onViewChange }: WorkspaceNavigationP
             setExpanded(true);
             onViewChange(label);
           }}
-          className={`flex cursor-pointer items-center gap-2 rounded-2xl px-3 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-violet-700 lg:w-full ${
+          className={`flex cursor-pointer items-center gap-2 rounded-2xl px-3 py-2 text-left text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-violet-700 lg:w-full ${
             view === label
               ? "bg-white text-violet-800 shadow-sm"
               : "text-muted-plum hover:bg-white/60"
@@ -60,7 +68,7 @@ export function WorkspaceNavigation({ view, onViewChange }: WorkspaceNavigationP
         >
           <span
             aria-hidden="true"
-            className="grid size-7 place-items-center rounded-full bg-violet-100 text-lg leading-none text-violet-800"
+            className="grid size-7 place-items-center rounded-full bg-violet-100/80 text-lg leading-none text-violet-800"
           >
             <Icon size={16} />
           </span>

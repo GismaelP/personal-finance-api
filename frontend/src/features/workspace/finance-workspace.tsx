@@ -42,15 +42,21 @@ function SignedInWorkspace({ onSignOut }: { onSignOut: () => void }) {
 
   return (
     <div className="px-2 py-2 sm:px-5 sm:py-5 lg:px-7">
-      <div className="finance-canvas mx-auto min-h-[calc(100dvh-1rem)] max-w-400 overflow-hidden rounded-[2rem] border border-white shadow-[0_20px_70px_rgba(55,30,92,0.11)] sm:min-h-[calc(100dvh-2.5rem)]">
+      <div className="workspace-glass relative mx-auto min-h-[calc(100dvh-1rem)] max-w-400 overflow-hidden rounded-[2rem] border border-white shadow-[0_20px_70px_rgba(55,30,92,0.11)] sm:min-h-[calc(100dvh-2.5rem)]">
         <WorkspaceHeader saving={saving} onSignOut={onSignOut} />
 
         <div className="grid gap-5 px-4 pb-5 sm:px-7 sm:pb-7 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-6 lg:px-9 lg:pb-9">
           <WorkspaceNavigation view={view} onViewChange={setView} />
-          <main className="min-w-0">
-            <div className="mb-6 grid items-end gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,0.77fr)]">
+          <main className="mx-auto w-full min-w-0 max-w-7xl">
+            <div
+              className={
+                dashboard
+                  ? "mx-auto mb-8 max-w-xl pt-3 text-center sm:mb-10 sm:pt-7 lg:mb-12 lg:pt-10"
+                  : "mb-6"
+              }
+            >
               <div>
-                <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-none font-semibold tracking-[-0.07em]">
+                <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-none font-semibold tracking-[-0.055em]">
                   {view}
                 </h1>
                 <p className="mt-3 text-sm leading-6 text-muted-plum sm:text-base">
@@ -81,32 +87,41 @@ function SignedInWorkspace({ onSignOut }: { onSignOut: () => void }) {
                   </Dialog>
                 )}
               </div>
-
-              {dashboard && (
-                <DashboardSummary
-                  monthlyTotal={monthlyTotalInCents(expenses, today.slice(0, 7))}
-                  count={expenses.length}
-                  unavailable={unavailable}
-                />
-              )}
             </div>
 
             <div
-              className={`grid gap-4 ${
-                dashboard ? "xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]" : ""
-              }`}
+              className={
+                dashboard ? "grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.23fr)]" : ""
+              }
             >
               {dashboard && (
-                <SpendingCalendar expenses={expenses} today={today} unavailable={unavailable} />
+                <>
+                  <div className="xl:col-start-1 xl:row-start-2">
+                    <DashboardSummary
+                      monthlyTotal={monthlyTotalInCents(expenses, today.slice(0, 7))}
+                      count={expenses.length}
+                      unavailable={unavailable}
+                    />
+                  </div>
+                  <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+                    <SpendingCalendar expenses={expenses} today={today} unavailable={unavailable} />
+                  </div>
+                </>
               )}
-              <ExpenseList
-                title={dashboard ? "Recent expenses" : "All expenses"}
-                expenses={dashboard ? sorted.slice(0, 5) : sorted}
-                loading={loading}
-                loadError={loadError}
-                onRetry={retry}
-                onViewAll={dashboard ? () => setView("Expenses") : undefined}
-              />
+              <div
+                className={
+                  dashboard ? "grid min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1" : ""
+                }
+              >
+                <ExpenseList
+                  title={dashboard ? "Recent expenses" : "All expenses"}
+                  expenses={dashboard ? sorted.slice(0, 5) : sorted}
+                  loading={loading}
+                  loadError={loadError}
+                  onRetry={retry}
+                  onViewAll={dashboard ? () => setView("Expenses") : undefined}
+                />
+              </div>
             </div>
           </main>
         </div>

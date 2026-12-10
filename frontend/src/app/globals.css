@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./workspace-glass.css";
 
 :root {
   --background: #f6f7f9;
